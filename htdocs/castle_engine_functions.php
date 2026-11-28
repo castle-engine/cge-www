@@ -1698,16 +1698,21 @@ function castle_thumbs($images, $columns=1, $align='right', $thumb_size = NULL)
         $relative_filename_thumb = NULL;
       }
 
+      /* Prefix paths with $castle_php_path when accessing files, as the current
+         directory is not necessarily the website root
+         (e.g. in WordPress, current directory is htdocs/wp/). */
+      global $castle_php_path;
+
       if ( $regenerate_thumbnails &&
            ($relative_filename_thumb !== NULL) &&
-           (!file_exists($relative_filename_thumb))
+           (!file_exists($castle_php_path . $relative_filename_thumb))
          )
       {
         /* Regenerate thumbnails.
            Output report at any place within current doc -- this is only at development,
            doesn't have to look good, just be informative. */
         echo "<pre>\nThumbnail for <b>{$image['filename']}</b> does not exist, regenerating thumbnails:\n";
-        $command = 'cd images/ && make';
+        $command = 'cd ' . escapeshellarg($castle_php_path . 'images/') . ' && make';
         if (exec($command, $output_lines, $exec_status) === FALSE) {
           die('Failed (exec error) executing ' . htmlspecialchars($command));
         }
