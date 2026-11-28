@@ -120,8 +120,15 @@ feature_size/%.webp: original_size/%.jpg
 
 # engine icon processing -----------------------------------------------------
 
-not_resized_original/castle_game_engine_icon.png: ../../../castle-engine/doc/pasdoc/logo/castle_game_engine_icon.png
+# Synchronize the icon from Castle Game Engine sources,
+# but only if they are available (as a sibling of cge-www repository).
+# Otherwise just use the existing icon copy
+# ("make" will work then because wildcard result will be empty).
+CGE_ICON := $(wildcard ../../../castle-engine/doc/pasdoc/logo/castle_game_engine_icon.png)
+ifneq ($(CGE_ICON),)
+not_resized_original/castle_game_engine_icon.png: $(CGE_ICON)
 	cp -f $< $@
+endif
 
 # /favicon.ico and /apple-touch-icon.png, at the website root.
 # Browsers request these by fixed name when they have no <link rel="icon">
