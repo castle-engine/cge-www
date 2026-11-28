@@ -1,7 +1,6 @@
 services:
   website:
-    build:
-      context: .
+    build: .
     ports:
       - "8777:80"
     volumes:
