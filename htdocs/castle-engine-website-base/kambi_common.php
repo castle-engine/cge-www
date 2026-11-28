@@ -69,8 +69,12 @@ require_once 'kambi_toc.php';
 
 /* Parse command-line args.
    Right now, it just recognizes --html-validation.
+
+   Do not do this when running from WP-CLI,
+   the WP-CLI arguments are not supposed to be for us.
 */
-if (array_key_exists('argc', $_SERVER))
+if (array_key_exists('argc', $_SERVER) &&
+    !(defined('WP_CLI') && WP_CLI))
 {
   for ($i = 1; $i < $_SERVER['argc']; $i++)
   {
