@@ -316,7 +316,16 @@ Basic boolean operations: [[function_or]]`or(bool1, bool2...)`, [[function_and]]
 
 You can add (concatenate) and compare (case-sensitive) strings by normal operators. Converting other core types (numbers, booleans) to string may be done by the <<function_string,`string(...)`>> function.
 
-[[function_writeln]]`writeln(my_string)` outputs a string. How exactly it is displayed depends on the application: normal 3D browsers (like link:castle-model-viewer[Castle Model Viewer]) display it on the console (standard error output, if `--debug-log` is used), games (like link:castle_game[The Castle]) display it as in-game notification. As a developer, you can configure how this is handled, see `OnScriptMessage` in `CastleScript` unit. By default, it results in `CastleLog.WritelnLog`, see the link:log[manual about logging].
+[[function_writeln]]`writeln(my_string)` outputs a string.
+
+- How exactly it is displayed depends on the application. Developers can configure this behavior using cgeref:OnScriptMessage[] from Pascal.
+
+- By default, and this is also what link:castle-model-viewer[Castle Model Viewer] does: we write these messages to the link:log[] file. For link:castle-model-viewer[Castle Model Viewer] this means they land in a file like this:
++
+--
+- `C:\Users\<user-name>\AppData\Local\castle-model-viewer\castle-model-viewer.log` (Windows) or
+- `$HOME/.config/castle-model-viewer/castle-model-viewer.log` (Linux, FreeBSD).
+--
 
 Most array functions can also treat the string as an array of characters. We do not have a special type for a "character" -- we just use a string with length 1. You can get / set the length of the string with <<function_array_get_count,`array_get_count(string)`>> / <<function_array_set_count,`array_set_count(string, count)`>>. And you can get / set a specific character of the string with <<function_array_get,`array_get(string, index)`>> / <<function_array_set,`array_set(string, index, character)`>>. Indexes for characters inside string are zero-based, like for all arrays in CastleScript.
 
