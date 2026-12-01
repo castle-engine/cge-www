@@ -1174,6 +1174,7 @@ Already merged PR: https://github.com/castle-engine/castle-engine/pull/636
 
 Next step: make it exposed in model viewer / converter, see https://github.com/castle-engine/castle-model-viewer/compare/master...url-processing[url-processing branch in castle-model-viewer].
 
+[#python]
 ### Python integration
 
 We want to allow using Python to develop _Castle Game Engine_ games.
@@ -1287,3 +1288,49 @@ Or existing `TTextureFontData`? Remake it to be `TCastleFontData`, a `TComponent
 - Make a dedicated editor for above component that, when saving, also saves font texture (distance field or not) alongside it and glyphs (as children components). A bit like sprite sheet editor saves atlas.
 - `TCastleFont.Load` should allow reading `xxx.castle-font[-data]`, and then read texture alongside too.
 
+[#ecmascript]
+### ECMAScript support (X3D scripts and beyond)
+
+Use-cases:
+
+1. The primary use-case is for X3D `Script` nodes, where ECMAScript is already standard and the support can be compared with other X3D implementations.
+
+2. A cool secondary use-case would be using CGE API (same as in Pascal) from ECMAScript, just like we plan for link:#python[Python support]. So using ECMAScript to define link:behaviors[behaviors], and/or for code that reacts to our views and generally has access to full CGE API.
+
+How? There's a lot of good choices for JS engine.
+
+- Right now https://bellard.org/quickjs/[QuickJS] is my main pick.
+
+- Also https://github.com/mozilla-spidermonkey/spidermonkey-embedding-examples[Mozilla's SpiderMonkey can be embedded].
+
+- Also https://v8.dev/docs/embed[Chrome's (and Node.js's) V8 can be embedded].
+
+We need to research / experiment what is best. Some criteria to consider:
+
+- Nicely embeddable (compiled to a shared or static library),
+
+- Possible to be compiled to every CPU and thus platform we support,
+
+- Properly sandboxed, so that by default the JS has access to nothing, but can be extended by hooks,
+
+- Has a good history of maintenance and hope that it will remain active in upcoming years,
+
+- Supports latest ECMAScript features that people actually use,
+
+- Language of implementation doesn't matter that much, as long as it has C-compatible header. Practically speaking, "maximum portability" means that C is best. Looking at our candidates:
++
+--
+- QuickJS is indeed implemented in C.
+- SpiderMonkey is for {cpp} / Rust.
+- V8 is for {cpp}.
+--
++
+So _SpiderMonkey_ and _V8_ are not optimal -- integration with Pascal would be more difficult, could require a C++ "proxy" library to maintain.
+
+Another argument for QuickJS: https://github.com/synopse/mORMot2/tree/master/src/script[mormot already has QuickJS integration that we could just use]. I'm cool making mORMot an optional dependency of CGE for this, i.e. _"people who want to use ECMAScript with X3D and CGE would need to build CGE with mORMot integration"_. We https://castle-engine.io/wp/2025/04/25/pascal-cafe-2025-presentation-web-play-unholy-society-on-the-web-for-free-ifc-3d-scanning-mormot-integration/[like mORMot] and could leverage its QuickJS integration.
+
+NOTE: To be clear, we would not make mORMot a mandatory dependency of CGE. It should remain optional, only required for those who want to use ECMAScript with X3D and CGE. In general we avoid dependencies in the engine (they bring complexity to maintain, and we need to support all our targets and compilers).
+
+**All in all, QuickJS seems to be the most practical choice for our needs. Especially considering easy integration with Pascal (C header) and possibility to use existing mORMot+QuickJS integration.**
+
+We also need to decide what to do on web. Use the browser-provided JS engine? But then `Script` is not in it's X3D sandbox, only in page-scoped sandbox. Research what X_ITE and X3DOM are doing in this regard is welcome.
