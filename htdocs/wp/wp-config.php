@@ -1,6 +1,11 @@
 <?php
-/** Enable W3 Total Cache */
-define('WP_CACHE', true); // Added by W3 Total Cache
+/** Enable W3 Total Cache.
+ * This was initially added by the W3 Total Cache plugin.
+ * We check first is it defined, because our index-wp-news.php influences this.
+ */
+if (!defined('WP_CACHE')) {
+    define('WP_CACHE', true);
+}
 
 /**
  * The base configuration for WordPress
