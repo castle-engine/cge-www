@@ -36,6 +36,24 @@ global $castle_php_path;
 $castle_php_path = ABSPATH . '../';
 require_once($castle_php_path . 'castle_engine_functions.php');
 
+/* Do not call deprecated (since WordPress 6.4) the_block_template_skip_link
+   at wp_footer.
+
+   WordPress unhooks it itself in wp_enqueue_block_template_skip_link,
+   called by wp_head. But our main page (index-wp-news.php) loads WordPress
+   after the page header was already printed, so wp_head is never called there,
+   and wp_footer would call the deprecated function, causing a deprecation warning.
+
+   The skip link is only for block themes, so it would do nothing for our theme
+   anyway.
+
+   See WordPress sources:
+   - https://github.com/WordPress/WordPress/blob/7.1.5/wp-includes/default-filters.php#L779-L780
+   - https://github.com/WordPress/WordPress/blob/7.1.5/wp-includes/theme-templates.php#L110-L122
+   - https://github.com/WordPress/WordPress/blob/7.1.5/wp-includes/deprecated.php#L6143-L6151
+*/
+remove_action('wp_footer', 'the_block_template_skip_link');
+
 add_action('wp_enqueue_scripts', 'cge_theme_enqueue_styles');
 function cge_theme_enqueue_styles()
 {
