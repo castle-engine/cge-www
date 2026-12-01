@@ -1034,6 +1034,15 @@ body.page:not(.twentyseventeen-front-page) .entry-title {
         float: right;
 }
 
+/* Blockquotes (e.g. from Markdown "> quote").
+   Otherwise Bootstrap only sets their margin, so they look like normal paragraphs. */
+
+.entry-content blockquote {
+        padding: 0.5rem 1rem;
+        border-left: 4px solid #ccc;
+        color: #555;
+}
+
 /* Aligned blockquotes */
 
 .entry-content blockquote.alignleft,
