@@ -421,36 +421,130 @@ We should read meshes from glTF to GPU in a way that keeps binary layout of data
 Some modifications to CGE may be required here (CastleGeometryArrays will have to be made more flexible for this). New X3D nodes should be introduced, like `BufferGeometry` (same as X3DOM?). See https://github.com/michaliskambi/x3d-tests/wiki/Binary-meshes[Binary meshes in X3D - my plan and reasons to add binary meshes to X3D spec].
 
 [#gltf_material_features]
-### Support new glTF material extensions
+### (IN PROGRESS) Support new glTF material extensions
 
-- https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_clearcoat/README.md[Clearcoat]
-- https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_transmission/README.md[Transmission]
-- https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_sheen/README.md[Sheen]
-- https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_ior/README.md[IOR (index of refraction)]
-- https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_volume/README.md[Volume]
-- https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_specular/README.md[Specular]
+link:gltf[glTF] standard defines a number of extensions to their PBR (Physically Based Rendering) materials. In X3D, we express such materials using cgeref:TPhysicalMaterialNode[] and we want matching X3D nodes for all these extensions.
 
-See:
+NOTE: This is in progress. We can already parse these nodes. See the https://github.com/castle-engine/demo-models/blob/master/x3d/material_extensions.x3dv[demo model using all the material extension nodes]. We don't yet implement their functionality (rendering).
+
+For a higher-level overview of the extensions:
 
 - https://www.khronos.org/news/press/khronos-releases-wave-of-new-gltf-pbr-3d-material-capabilities[Khronos Releases Wave of New glTF PBR 3D Material Capabilities]
 - https://www.khronos.org/news/press/new-gltf-extensions-raise-the-bar-on-3d-asset-visual-realism[New glTF Extensions Raise the Bar on 3D Asset Visual Realism]
 - https://www.khronos.org/blog/using-the-new-gltf-extensions-volume-index-of-refraction-and-specular[Using the New glTF Extensions: Volume, Index of Refraction, and Specular]
 
-Thanks to _Holger Seelig_ and https://create3000.github.io/x_ite/[X_ITE] project, the path how to express this functionality in X3D is already known and tested:
+Thanks to _Holger Seelig_ and https://create3000.github.io/x_ite/[X_ITE] project, the path how to express this functionality in X3D is already known and tested. We already implement _parsing_ of these nodes in CGE, in a way compatible with X_ITE. This includes the `extensions` field of `PhysicalMaterial` and all these material extension nodes:
 
-- https://create3000.github.io/x_ite/components/[X_ITE introduces new X3D nodes] like https://create3000.github.io/x_ite/components/x-ite/sheenmaterialextension/[SheenMaterialExtension], https://create3000.github.io/x_ite/components/x-ite/clearcoatmaterialextension/[ClearcoatMaterialExtension] that express additional material functionality and are straightforward equivalents to glTF extensions above.
+1. `AnisotropyMaterialExtension`:
++
+--
+- In Pascal: cgeref:TAnisotropyMaterialExtensionNode[]
+- X_ITE: https://create3000.github.io/x_ite/components/x-ite/anisotropymaterialextension/[AnisotropyMaterialExtension]
+- glTF extension spec: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_anisotropy/README.md[KHR_materials_anisotropy]
+--
+
+2. `ClearcoatMaterialExtension`:
++
+--
+- In Pascal: cgeref:TClearcoatMaterialExtensionNode[]
+- X_ITE: https://create3000.github.io/x_ite/components/x-ite/clearcoatmaterialextension/[ClearcoatMaterialExtension]
+- glTF extension spec: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_clearcoat/README.md[KHR_materials_clearcoat]
+--
+
+3. `DiffuseTransmissionMaterialExtension`:
++
+--
+- In Pascal: cgeref:TDiffuseTransmissionMaterialExtensionNode[]
+- X_ITE: https://create3000.github.io/x_ite/components/x-ite/diffusetransmissionmaterialextension/[DiffuseTransmissionMaterialExtension]
+- glTF extension spec: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_diffuse_transmission/README.md[KHR_materials_diffuse_transmission]
+--
+
+4. `DispersionMaterialExtension`:
++
+--
+- In Pascal: cgeref:TDispersionMaterialExtensionNode[]
+- X_ITE: https://create3000.github.io/x_ite/components/x-ite/dispersionmaterialextension/[DispersionMaterialExtension]
+- glTF extension spec: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_dispersion/README.md[KHR_materials_dispersion]
+--
+
+5. `EmissiveStrengthMaterialExtension`:
++
+--
+- In Pascal: cgeref:TEmissiveStrengthMaterialExtensionNode[]
+- X_ITE: https://create3000.github.io/x_ite/components/x-ite/emissivestrengthmaterialextension/[EmissiveStrengthMaterialExtension]
+- glTF extension spec: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_emissive_strength/README.md[KHR_materials_emissive_strength]
+--
+
+6. `IORMaterialExtension`:
++
+--
+- In Pascal: cgeref:TIORMaterialExtensionNode[]
+- X_ITE: https://create3000.github.io/x_ite/components/x-ite/iormaterialextension/[IORMaterialExtension]
+- glTF extension spec: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_ior/README.md[KHR_materials_ior]
+--
+
+7. `IridescenceMaterialExtension`:
++
+--
+- In Pascal: cgeref:TIridescenceMaterialExtensionNode[]
+- X_ITE: https://create3000.github.io/x_ite/components/x-ite/iridescencematerialextension/[IridescenceMaterialExtension]
+- glTF extension spec: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_iridescence/README.md[KHR_materials_iridescence]
+--
+
+8. `RetroreflectionMaterialExtension`:
++
+--
+- In Pascal: cgeref:TRetroreflectionMaterialExtensionNode[]
+- X_ITE: https://create3000.github.io/x_ite/components/x-ite/retroreflectionmaterialextension/[RetroreflectionMaterialExtension]
+- glTF extension spec: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_retroreflection/README.md[KHR_materials_retroreflection]
+- Example: https://create3000.github.io/x_ite/laboratory/gltf-sample-viewer/?url=TrafficCone[X_ITE example showing this]
+--
+
+9. `ScatterMaterialExtension`:
++
+--
+- In Pascal: cgeref:TScatterMaterialExtensionNode[]
+- X_ITE: https://create3000.github.io/x_ite/components/x-ite/scattermaterialextension/[ScatterMaterialExtension]
+- glTF extension spec: https://github.com/KhronosGroup/glTF/pull/2579[KHR_materials_scatter] (proposal, not merged yet)
+--
+
+10. `SheenMaterialExtension`:
++
+--
+- In Pascal: cgeref:TSheenMaterialExtensionNode[]
+- X_ITE: https://create3000.github.io/x_ite/components/x-ite/sheenmaterialextension/[SheenMaterialExtension]
+- glTF extension spec: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_sheen/README.md[KHR_materials_sheen]
+--
+
+11. `SpecularMaterialExtension`:
++
+--
+- In Pascal: cgeref:TSpecularMaterialExtensionNode[]
+- X_ITE: https://create3000.github.io/x_ite/components/x-ite/specularmaterialextension/[SpecularMaterialExtension]
+- glTF extension spec: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_specular/README.md[KHR_materials_specular]
+--
+
+12. `TransmissionMaterialExtension`:
++
+--
+- In Pascal: cgeref:TTransmissionMaterialExtensionNode[]
+- X_ITE: https://create3000.github.io/x_ite/components/x-ite/transmissionmaterialextension/[TransmissionMaterialExtension]
+- glTF extension spec: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_transmission/README.md[KHR_materials_transmission]
+--
+
+13. `VolumeMaterialExtension`:
++
+--
+- In Pascal: cgeref:TVolumeMaterialExtensionNode[]
+- X_ITE: https://create3000.github.io/x_ite/components/x-ite/volumematerialextension/[VolumeMaterialExtension]
+- glTF extension spec: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_volume/README.md[KHR_materials_volume]
+--
+
+More X_ITE documentation and announcements:
 
 - X_ITE adds https://create3000.github.io/x_ite/components/shape/physicalmaterial/[new field to PhysicalMaterial] called `extensions` (`MFNode`, allows `X3DMaterialExtensionNode`) to add this functionality to a `PhysicalMaterial`.
 
 - See https://web3d.org/pipermail/x3d-public_web3d.org/2024-June/020587.html["X_ITE implementation of glTF material extensions" thread on x3d-public mailing list for more details].
-
-- Moreover: `KHR_materials_retroreflection`:
-+
---
-- Example: https://create3000.github.io/x_ite/laboratory/gltf-sample-viewer/?url=TrafficCone
-- `RetroreflectionMaterialExtension` node of X_ITE: https://create3000.github.io/x_ite/components/x-ite/retroreflectionmaterialextension/
-- Draft of glTF extension: https://github.com/mklefrancois/glTF/tree/c33751d337d98e2d2b9f48e51cff9efa4d487b8b/extensions/2.0/Khronos/KHR_materials_retroreflection
---
 
 ### More physics
 
