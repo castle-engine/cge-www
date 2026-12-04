@@ -296,6 +296,7 @@ Redirect "/forum.php" "https://forum.castle-engine.io/"
 Redirect "/latest.zip.php" "https://github.com/castle-engine/castle-engine/archive/snapshot.zip"
 Redirect "/latest.zip" "https://github.com/castle-engine/castle-engine/archive/snapshot.zip"
 Redirect "/manual_compiling_from_source.php" "/compiling_from_source"
+Redirect "/coderage2026" "https://docs.google.com/presentation/d/e/2PACX-1vSAeNUAVzAvVvb1V6QINoKMILUyJl_wVtEMgvtQMIiUWu_wp0EpQA-GT179JIkd3vJNixca5DzBaHwS/pub?start=false&loop=false&delayms=30000"
 
 # The /news_feed.php link is used at least by http://planetdev.freegamedev.net/ .
 #

@@ -9,6 +9,13 @@ Not always, but sometimes there's a paper trace or video recording of what I tal
 This pages collects _some_ materials from them.
 ////
 
+* _December 10, 2026_: I will make a presentation at https://learndelphi.org/coderage2026/[CodeRage 2026].
++
+--
+* https://castle-engine.io/coderage2026[Slides]
+* https://share.note.sx/9w8gu3z6[Code Snippets]
+--
+
 * _7-8 October 2026_: I made a presentation at https://www.bsc.com.pl/zlot-programistow-delphi-2026/[Zlot Programistów Delphi 2026]. I talked about link:delphi_mobile[developing _Android_ and _iOS_ applications with _Delphi_ using Castle Game Engine]
 //(previously, this was only possible with our engine with FPC)
 and bonus benefits of FMX integration (to get camera, location, accelerometer access through FMX).
