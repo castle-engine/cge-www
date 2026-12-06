@@ -1558,8 +1558,6 @@ function echo_footer ()
 
       <?php // using CASTLE_PROD_URL to make sure it works also from API docs ?>
       <p>We use cookies for analytics. See our <a href="<?php echo CASTLE_PROD_URL; ?>privacy_policy">privacy policy</a>.
-
-      <?php echo_scarf_tracking(); ?>
     </div>
   </div>
 
@@ -2470,8 +2468,11 @@ function cge_download_application($version, $tag, $organization_name, $repo_name
 function cge_download_engine($version, $tag)
 {
   $download_prefix_general =
-    'https://castle-engine.gateway.scarf.sh/' . $tag . '/';
-    //'https://github.com/castle-engine/castle-engine/releases/download/' . $tag . '/';
+    /* We experimented with Scarf (to track downloads)
+       but now we link again straight to GitHub. Scarf data wasn't actionable,
+       beyond what Matomo already gives us. */
+    //'https://castle-engine.gateway.scarf.sh/' . $tag . '/';
+    'https://github.com/castle-engine/castle-engine/releases/download/' . $tag . '/';
   $download_prefix = $download_prefix_general . 'castle-engine-' . $version;
 
   return '

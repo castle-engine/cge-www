@@ -30,10 +30,6 @@ The analytics technologies we use:
 
 - https://jetpack.com/support/wordpress-com-stats/[Wordpress (Jetpack) stats]. The data is only stored by Wordpress.com servers. The logs are retained by Wordpress.com for 28 days.
 
-- Privacy-first (read the details on their website) https://www.cloudflare.com/web-analytics/[Cloudflare Analytics].
-
-- We use https://about.scarf.sh/[Scarf] for website and downloads analytics. This data is anonymous.
-
 We do not share the gathered data with any 3rd-party except the analytics providers above.
 
 NOTE: As you can see above, we *do not use Google Analytics* and we are proud of it! If you're looking for analytics solution that both respects users' privacy *and* immediately gives you much more useful insights, we recommend any of the above products. https://matomo.org/[Matomo] in particular is direct and fantastic alternative to Google Analytics.
