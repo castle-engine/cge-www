@@ -1,0 +1,9 @@
+# WP-CLI configuration inside Docker container
+# (used through WP_CLI_CONFIG_PATH environment variable, see Dockerfile).
+
+# Where is WordPress installed (in Docker container).
+path: /var/www/html/wp
+
+# Makes WP-CLI set $_SERVER['SERVER_NAME'] to "localhost",
+# so that htdocs/wp/wp-config.php uses development settings for database.
+url: http://localhost:8777/wp
