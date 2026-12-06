@@ -53,6 +53,116 @@ function echo_piwik_tracking()
 <!-- End Matomo Code -->
 
 <?php
+  echo_web_vitals_tracking();
+}
+
+/* Matomo site that receives the reports of echo_web_vitals_tracking.
+   Separate from the main site (1), see below why. */
+define('CASTLE_WEB_VITALS_MATOMO_SITE_ID', 3);
+
+/* Report bad layout shifts (CLS) of real visitors to Matomo,
+   to find which elements shift on which pages.
+
+   See https://web.dev/articles/debug-performance-in-the-field#cls .
+
+   Plain JS, to be simple: the browser reports each layout shift
+   (PerformanceObserver, type "layout-shift", also the ones before this script ran).
+   We compute CLS like Google does: shifts within 500 ms of user input don't count,
+   the rest are grouped into "session windows" (gaps < 1 s, window < 5 s),
+   and CLS is the largest window. This is what Google's web-vitals library does,
+   minus its handling of rare cases (back/forward cache restores, prerendering),
+   which only matters if we want to match Google's numbers exactly. We don't:
+   we want to know which elements move.
+
+   Sends a Matomo event only when CLS is not "good" (> 0.1),
+   when the page is being hidden (so usually once per page load):
+   - category: "CLS"
+   - action: page path
+   - name: path of the element that moved in the largest shift,
+     and document.readyState when the shift was seen (loading / interactive / complete)
+   - value: CLS * 1000 (so 100 = the "good" limit, 250 = the "poor" limit)
+
+   The events go to a separate Matomo site, because Matomo counts an event
+   as an action: in the main site it would turn a bounced visit into a
+   2-action visit, and change bounce rate and actions per visit.
+   That tracker uses no cookies: it doesn't need to recognize returning visitors.
+
+   Temporary: remove when the shifts are found and fixed.
+*/
+function echo_web_vitals_tracking()
+{
+  ?>
+<script>
+(function () {
+  if (!window.PerformanceObserver || !PerformanceObserver.supportedEntryTypes ||
+      PerformanceObserver.supportedEntryTypes.indexOf('layout-shift') === -1) return;
+
+  var cls = 0, clsShifts = [];            // the largest session window so far
+  var windowValue = 0, windowShifts = []; // the current session window
+  var reported = 0, tracker = null;
+
+  // Path of the element below body, e.g. "div#content>div.sect1>p".
+  function selector(node) {
+    var path = [];
+    for (; node && node.nodeType === 1 && node.nodeName !== 'BODY'; node = node.parentNode) {
+      var classes = typeof node.className === 'string' ? node.className.trim() : '';
+      path.unshift(node.nodeName.toLowerCase() + (node.id ? '#' + node.id :
+        classes ? '.' + classes.split(/\s+/).join('.') : ''));
+      if (node.id) break;
+    }
+    return path.join('>') || 'body';
+  }
+
+  function onShifts(entries) {
+    entries.forEach(function (e) {
+      if (e.hadRecentInput) return;
+      var first = windowShifts[0], last = windowShifts[windowShifts.length - 1];
+      if (first && e.startTime - last.time < 1000 && e.startTime - first.time < 5000) {
+        windowValue += e.value;
+      } else { // start a new session window
+        windowValue = e.value;
+        windowShifts = [];
+      }
+      // Describe the element now: later it may be removed from the page.
+      var source = (e.sources || []).filter(function (s) { return s.node; })[0];
+      windowShifts.push({
+        time: e.startTime,
+        value: e.value,
+        target: source ? selector(source.node) : '?',
+        state: document.readyState // loading / interactive / complete; approximate
+      });
+      if (windowValue > cls) {
+        cls = windowValue;
+        clsShifts = windowShifts.slice();
+      }
+    });
+  }
+
+  var observer = new PerformanceObserver(function (list) { onShifts(list.getEntries()); });
+  observer.observe({type: 'layout-shift', buffered: true});
+
+  function report(event) {
+    if (event.type === 'visibilitychange' && document.visibilityState !== 'hidden') return;
+    onShifts(observer.takeRecords());
+    if (cls <= 0.1 || cls <= reported || !window.Matomo) return;
+    reported = cls;
+    var largest = clsShifts.reduce(function (a, b) { return b.value > a.value ? b : a; });
+    if (!tracker) {
+      tracker = window.Matomo.getTracker(
+        window.Matomo.getAsyncTracker().getTrackerUrl(),
+        <?php echo CASTLE_WEB_VITALS_MATOMO_SITE_ID; ?>);
+      tracker.disableCookies();
+      // The default in Matomo >= 4; requests sent while the page is being hidden need it.
+      tracker.alwaysUseSendBeacon();
+    }
+    tracker.trackEvent('CLS', location.pathname,
+      largest.target + ' | ' + largest.state, Math.round(cls * 1000));
+  }
+  addEventListener('visibilitychange', report, true);
+  addEventListener('pagehide', report, true);
+})();
+</script>
+<?php
 }
 
 function echo_scarf_tracking()
