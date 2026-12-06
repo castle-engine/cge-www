@@ -44,6 +44,10 @@ require_once($castle_php_path . 'castle_engine_functions.php');
    after the page header was already printed, so wp_head is never called there,
    and wp_footer would call the deprecated function, causing a deprecation warning.
 
+   Note: This is possibly not necessary anymore,
+   because using this does *not* cause wp_footer() call anymore,
+   because we reset $castle_wordpress to false afterwards.
+
    The skip link is only for block themes, so it would do nothing for our theme
    anyway.
 
