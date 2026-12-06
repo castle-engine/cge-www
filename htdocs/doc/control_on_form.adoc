@@ -23,6 +23,8 @@ Make sure to use the menu item _"Tools -> Castle Game Engine -> Configure Delphi
 2. Test: Open the examples in `examples/delphi`, there's one example for VCL one for FMX.
 +
 These are regular Delphi projects, open them in Delphi, compile and run (for Windows 32-bit or 64-bit).
+
+NOTE: You can use cgeref:TCastleControl[] on an FMX form from link:cpp_builder[{cpp} Builder] too. See the example in `examples/delphi/cpp_builder/fmx`.
 +
 You can also open each example in CGE editor (point the CGE editor to the `CastleEngineManifest.xml` file inside the example directory), to edit the 3D / 2D / UI designs there.
 

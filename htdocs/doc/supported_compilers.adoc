@@ -1,6 +1,6 @@
 # Supported compilers and IDEs
 include::common.adoc[]
-:description: Supported compilers (FPC, Delphi) and IDEs (Lazarus) for Castle Game Engine.
+:description: Supported compilers (FPC, Delphi, C++ Builder) and IDEs (Lazarus, Delphi, C++ Builder, Visual Studio Code) for Castle Game Engine.
 
 == FPC and Lazarus
 
@@ -133,6 +133,10 @@ Of course please remember that this FPC version is unstable, and it changes with
 == Delphi
 
 We moved our Delphi documentation to link:delphi[a separate page].
+
+== {cpp} Builder
+
+You can also use the engine from {cpp}, with link:cpp_builder[{cpp} Builder] versions 11.3 and up. See link:cpp_builder[{cpp} Builder documentation].
 
 == Code Typhon
 
