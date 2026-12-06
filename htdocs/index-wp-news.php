@@ -43,6 +43,18 @@ if (!HTML_VALIDATION &&
           $wp_styles = wp_styles();
         }
         chdir('..');
+
+        /* Loading WordPress also loaded our theme's functions.php,
+           which sets $castle_wordpress = true, meaning "this page is rendered
+           by WordPress".
+           That's not true for the main page: we only use WordPress as a library,
+           to get the latest posts.
+           Without this, the page footer (echo_shared_body_end) would call wp_footer(),
+           which adds ~54 KB of things this page doesn't use
+           (SVG icons of the twentyseventeen theme,
+           WordPress global styles CSS, ...). */
+        global $castle_wordpress;
+        $castle_wordpress = false;
     }
 
     function castle_wp_post_tile($post)
