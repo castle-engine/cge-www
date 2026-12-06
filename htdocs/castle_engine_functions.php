@@ -396,7 +396,7 @@ $castle_sitemap = array(
               'doc/ci' => array('title' => 'Using Castle Game Engine with any CI'),
             )
           ),
-          'doc/ide' => array('title' => 'Pascal IDEs',
+          'doc/ide' => array('title' => 'IDEs',
             'sub' => array(
               'doc/lazarus' => array('title' => 'Lazarus'),
               'doc/delphi' => array('title' => 'Delphi',
@@ -405,9 +405,9 @@ $castle_sitemap = array(
                   'doc/delphi_mobile' => array('title' => 'Delphi for Android and iOS'),
                   'doc/delphi_linux' => array('title' => 'Delphi for Linux'),
                   'doc/delphi_macos' => array('title' => 'Delphi for macOS'),
-                  'doc/cpp_builder' => array('title' => 'C++ Builder'),
                 )
               ),
+              'doc/cpp_builder' => array('title' => 'C++ Builder'),
               'doc/vscode' => array('title' => 'Visual Studio Code'),
             ),
           ),
@@ -2193,7 +2193,7 @@ function cge_features_summary($feature_heading_level = 3)
     array(
       'link' => 'features#_visual_editor',
       'title' => 'Visual editor',
-      'description' => 'Design 3D and 2D games and user interfaces (with automatic scaling, anchors). Build and deploy the same project for multiple platforms. Integrate with various IDEs (<a href="vscode">Visual Studio Code</a>, <a href="lazarus">Lazarus</a>, <a href="delphi">Delphi</a>...).',
+      'description' => 'Design 3D and 2D games and user interfaces (with automatic scaling, anchors). Build and deploy the same project for multiple platforms. Integrate with various IDEs (<a href="vscode">Visual Studio Code</a>, <a href="lazarus">Lazarus</a>, <a href="delphi">Delphi</a>, <a href="cpp_builder">C++ Builder</a>...).',
       'image' => 'impressive_castle_editor.png',
       'image_titlealt' => '3D game in editor',
     ),
@@ -2230,7 +2230,7 @@ function cge_features_summary($feature_heading_level = 3)
     array(
       'link' => 'features#_native_and_fast_code_using_modern_pascal',
       'title' => 'Clean and fast code',
-      'description' => 'Native clean object-oriented programming language with <a href="modern_pascal">modern Object Pascal</a>. Fast builds, fast execution out-of-the-box.',
+      'description' => 'Native clean object-oriented programming language with <a href="modern_pascal">modern Object Pascal</a>. Fast builds, fast execution out-of-the-box. The complete engine API is also available from C++ using <a href="cpp_builder">C++ Builder</a>.',
       'image' => 'combined_fpc_delphi.png',
       'image_titlealt' => 'FPC and Delphi',
     ),

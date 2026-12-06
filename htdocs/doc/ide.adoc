@@ -1,6 +1,6 @@
-# Pascal IDEs
+# IDEs
 include::common.adoc[]
-:description: Using Castle Game Engine with various Pascal IDEs.
+:description: Using Castle Game Engine with various IDEs: Delphi, C++ Builder, Lazarus, Visual Studio Code.
 
 Contents:
 cge::toc-from-sitemap[]

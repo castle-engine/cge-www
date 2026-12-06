@@ -1,16 +1,89 @@
 # C++ Builder
 include::common.adoc[]
-:description: Using Castle Game Engine with C++ Builder.
+:description: Castle Game Engine is an open-source 3D and 2D game engine that you can use with C++ Builder. Complete engine API available as C++ classes, visual editor, physics, FMX integration.
 :cge-social-share-image: cpp_builder2.png
 
 ## Introduction
 
-The engine is fully compatible with https://www.embarcadero.com/products/cbuilder/[{Cpp} Builder]. The complete engine class API is available from {Cpp} in a natural way. You can use cgeref:TCastleWindow[] or cgeref:TCastleControl[] from {Cpp}, just like from Pascal. See https://castle-engine.io/wp/2023/12/01/full-compatibility-with-c-builder/[the details in this article].
+You can use _Castle Game Engine_ to make games and 3D / 2D applications in {Cpp}, using https://www.embarcadero.com/products/cbuilder/[{Cpp} Builder].
+
+The engine is fully compatible with _{Cpp} Builder_. The complete engine class API is available from {Cpp} in a natural way: every engine class is also a {Cpp} class, with the same properties, methods and events. You can use cgeref:TCastleWindow[] or cgeref:TCastleControl[] from {Cpp}, just like from Pascal. See https://castle-engine.io/wp/2023/12/01/full-compatibility-with-c-builder/[the details in this article].
+
+In short:
+
+- You can display the engine inside an FMX form (using cgeref:TCastleControl[]), or use the engine for the whole window (using cgeref:TCastleWindow[]).
+- You can design your 3D and 2D worlds and user interface visually in the link:editor[CGE editor], and load these designs from {Cpp} code.
+- All the engine features are available: link:viewport_and_scenes[viewports and scenes], link:physics[physics], link:sound[sound], link:user_interface[user interface] and more.
+- _{Cpp} Builder_ versions 11.3 and up are supported. We are committed to supporting _{Cpp} Builder_ in the future too.
 
 cgeimg::block[
   cpp_builder1.png|C++ Builder with Castle Game Engine,
   cpp_builder2.png|C++ Builder with Castle Game Engine
 ]
+
+## Quick look at the code
+
+This is how a link:views[view] looks in {Cpp}. The components `Scene1` and `ButtonMove` were designed using the link:editor[CGE editor], and they are automatically initialized when the view starts. This code is a fragment of the https://github.com/castle-engine/castle-engine/tree/master/examples/delphi/cpp_builder/window[examples/delphi/cpp_builder/window] example.
+
+Header (`GameViewMain.h`):
+
+[source,cpp]
+----
+#include "CastleUIControls.hpp"
+#include "CastleControls.hpp"
+#include "CastleScene.hpp"
+
+class TViewMain : public TCastleView
+{
+__published:
+    // Components designed using CGE editor.
+    // These fields will be automatically initialized at Start.
+    TCastleButton* ButtonMove;
+    TCastleScene* Scene1;
+private:
+    __fastcall void ClickMove(TObject* Sender);
+public:
+    __fastcall TViewMain(TComponent* Owner);
+    virtual __fastcall void Start();
+};
+----
+
+Implementation (`GameViewMain.cpp`):
+
+[source,cpp]
+----
+#include "GameViewMain.h"
+#include "CastleVectors.hpp"
+
+__fastcall TViewMain::TViewMain(TComponent* Owner) : TCastleView(Owner)
+{
+    DesignUrl = "castle-data:/gameviewmain.castle-user-interface";
+}
+
+__fastcall void TViewMain::Start()
+{
+    TCastleView::Start();
+    ButtonMove->OnClick = ClickMove;
+}
+
+__fastcall void TViewMain::ClickMove(TObject* Sender)
+{
+    // Move the scene up by 1 unit
+    Scene1->Translation = Scene1->Translation + Vector3(0, 1, 0);
+}
+----
+
+## Getting started
+
+1. link:install[Download and install the engine].
+
+2. Build the engine link:delphi_packages[packages] **for all your target platforms** (Win32 and Win64). See the section <<Building packages>> below for details why this is necessary for _{Cpp} Builder_.
+
+3. Open one of the <<Examples>> in _{Cpp} Builder_ and run it as usual (hit F9).
+
+4. To edit the designs (in the `data` subdirectory of the example), open the example directory in the link:editor[CGE editor]. Save the designs in the editor, and run the application again from _{Cpp} Builder_ to see the changes.
+
+TIP: The project templates in the CGE editor (when you use _"New Project"_) create Pascal projects. To start a new {Cpp} project, we recommend to copy one of the {Cpp} examples mentioned below and modify it.
 
 ## Examples
 
@@ -19,6 +92,60 @@ There are 2 examples in CGE specifically for _{Cpp} Builder_, using engine API f
 - https://github.com/castle-engine/castle-engine/tree/master/examples/delphi/cpp_builder/fmx[examples/delphi/cpp_builder/fmx] shows using cgeref:TCastleControl[] inside FMX form.
 
 - https://github.com/castle-engine/castle-engine/tree/master/examples/delphi/cpp_builder/window[examples/delphi/cpp_builder/window] shows using cgeref:TCastleWindow[], with link:views[], loading a design, operating on cgeref:TCastleScene[] and more. It faithfully recreates in {Cpp} the CGE Pascal example from the link:https://github.com/castle-engine/conference-itdevcon-2023/[ITDevCon 2023 conference].
+
+## Reading the Pascal documentation as a {Cpp} developer
+
+Our link:manual[manual] and https://castle-engine.io/apidoc/html/[API reference] show code in Pascal. The engine API maps to {Cpp} directly, so you can follow them by translating a few things:
+
+[cols="1,1,2",options="header"]
+|===
+| Pascal | {Cpp} | Notes
+
+| `uses CastleScene;`
+| `#include "CastleScene.hpp"`
+| Every engine unit has a corresponding `.hpp` header, generated when building the packages.
+
+| `Scene := TCastleScene.Create(Owner);`
+| `Scene = new TCastleScene(Owner);`
+| The _owner_ frees the component, just like in Pascal.
+
+| `Scene.Url := 'castle-data:/a.gltf';`
+| `Scene->Url = "castle-data:/a.gltf";`
+| Properties are accessed like fields.
+
+| `SoundEngine.Play(SoundZap);`
+| `SoundEngine()->Play(SoundZap);`
+| Global functions without parameters need `()` in {Cpp}. This also applies to e.g. `Application()`.
+
+| `published` fields in a view
+| `__published:` section in the class
+| Components with matching names are initialized from the design.
+
+| `procedure Start; override;`
+| `virtual __fastcall void Start();`
+| To call the parent implementation, use `TCastleView::Start()` instead of Pascal `inherited`.
+
+| `Button.OnClick := ClickMove;`
+| `Button->OnClick = ClickMove;`
+| Event handlers are `__fastcall` methods.
+
+| `FindBehavior(TCastleRigidBody)`
+| `FindBehavior(__classid(TCastleRigidBody))`
+| Use `__classid(...)` to pass a class reference.
+|===
+
+NOTE: When an engine method receives a record as a `const` parameter (like `Event` in `Press(const TInputPressRelease &Event)`), {Cpp} doesn't allow to call record methods (like `Event.IsKey(keyX)`) on it directly. Copy the record to a local variable first, as shown in the https://github.com/castle-engine/castle-engine/tree/master/examples/delphi/cpp_builder/window[window] example.
+
+## Current limitations
+
+We want to be honest about what is less comfortable for {Cpp} developers right now:
+
+- *Only Windows (Win32 and Win64) targets.* This is because _{Cpp} Builder_ doesn't support other target platforms. To target Linux, Android, iOS and others, use the engine from Pascal (with Delphi or FPC).
+- *Documentation and API reference use Pascal.* See the table above how to translate.
+- *CGE editor project templates are in Pascal.* Start new {Cpp} projects by copying the {Cpp} examples.
+- *Build and run from _{Cpp} Builder_ IDE.* Use the CGE editor to design the data, but compile and run the application from _{Cpp} Builder_.
+
+If you use _Castle Game Engine_ with _{Cpp} Builder_, link:talk.php[please tell us about your experience]. Your feedback decides what we improve next, e.g. more {Cpp} examples or {Cpp} project templates in the editor.
 
 ## Building packages
 

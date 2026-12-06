@@ -102,7 +102,7 @@ cgeimg::block[editor_new_project.png|New project templates in CGE editor]
 cgeimg::block[editor_platforms.png|Choose target platform,editor_formats.png|Choose package format]
 
 * With file browser, with preview for data (3D models, images, sound files).
-* With easy way to execute code editor (link:vscode[Visual Studio Code], link:lazarus[Lazarus], link:delphi[Delphi] or anything else you like) to edit your code.
+* With easy way to execute code editor (link:vscode[Visual Studio Code], link:lazarus[Lazarus], link:delphi[Delphi], link:cpp_builder[{cpp} Builder] or anything else you like) to edit your code.
 +
 cgeimg::block[code_editor_lazarus.png|Lazarus to edit Pascal code,code_editor_vscode.png|Visual Studio Code to edit Pascal code]
 
@@ -421,6 +421,7 @@ cgeimg::block[combined_fpc_delphi.png|FPC\, Delphi\, Visual Studio Code]
 
 * We maintain a link:modern_pascal[modern Object Pascal introduction] book to learn the language and link:learn_pascal[link to many more learning resources].
 * We support https://www.freepascal.org/[FPC] and https://www.embarcadero.com/products/delphi/[Delphi] compilers, see link:supported_compilers[Supported compilers and IDEs].
+* You can also use the engine from {cpp} with link:cpp_builder[{cpp} Builder]. The complete engine API is available as {cpp} classes.
 * Pascal as a programming language is
 +
 --
