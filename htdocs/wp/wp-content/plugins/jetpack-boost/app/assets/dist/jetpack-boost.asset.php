@@ -1,6 +1,5 @@
 <?php return array(
 	'dependencies' => array(
-		'jetpack-connection',
 		'jetpack-script-data',
 		'react',
 		'react-dom',
@@ -18,5 +17,5 @@
 		'wp-primitives',
 		'wp-url'
 	),
-	'version' => '10c54d44b4690f3647b7'
+	'version' => '9801ea644af435296b00'
 );

@@ -434,10 +434,22 @@ class Check_Email_Log_List_Action implements Loadie {
 			'media' => true,
 		);
 
-		// Prevent ThickBox title/name parsing on anchor tags.
-		if ( isset( $allowed_tags['a'] ) && is_array( $allowed_tags['a'] ) ) {
-			unset( $allowed_tags['a']['title'] );
-			unset( $allowed_tags['a']['name'] );
+		// Remove image-map and form-input tags that can act as ThickBox triggers.
+		unset( $allowed_tags['area'], $allowed_tags['map'], $allowed_tags['input'] );
+
+		if ( isset( $allowed_tags['img'] ) && is_array( $allowed_tags['img'] ) ) {
+			unset( $allowed_tags['img']['usemap'] );
+		}
+
+		// Prevent ThickBox from binding via class or reading title/name into #TB_ajaxWindowTitle.
+		foreach ( $allowed_tags as $tag => $attributes ) {
+			if ( is_array( $attributes ) ) {
+				unset(
+					$allowed_tags[ $tag ]['title'],
+					$allowed_tags[ $tag ]['name'],
+					$allowed_tags[ $tag ]['class']
+				);
+			}
 		}
 
 		return $allowed_tags;

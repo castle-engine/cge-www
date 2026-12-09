@@ -2,9 +2,9 @@
 Contributors: checkemail
 Tags: logging, email, email log, smtp, log
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 2.0.19
+Stable tag: 2.0.20
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -122,6 +122,10 @@ Someone using one of my other plugins had trouble with emails not being sent. I 
 
 
 == Changelog ==
+
+= v2.0.20 - 09/12/2026 =
+- Fixed: VVulnerability reported by Wordfence and researched by Junwoo Seo
+- Tested: WordPress version upto 7.2
 
 = v2.0.19 - 24/11/2026 =
 - Enhancement: Added Black Friday / Cyber Monday promotional banner #180

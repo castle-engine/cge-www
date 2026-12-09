@@ -1,4 +1,8 @@
 == Changelog ==
+= v2.0.20 - 09/12/2026 =
+- Fixed: VVulnerability reported by Wordfence and researched by Junwoo Seo
+- Tested: WordPress version upto 7.2
+
 = v2.0.19 - 24/11/2026 =
 - Enhancement: Added Black Friday / Cyber Monday promotional banner #180
 
