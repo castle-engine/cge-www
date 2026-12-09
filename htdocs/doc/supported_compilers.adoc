@@ -136,7 +136,7 @@ We moved our Delphi documentation to link:delphi[a separate page].
 
 == {cpp} Builder
 
-You can also use the engine from {cpp}, with link:cpp_builder[{cpp} Builder] versions 11.3 and up. See link:cpp_builder[{cpp} Builder documentation].
+You can also use the engine from {cpp}, with link:cpp_builder[{cpp} Builder]. See our link:cpp_builder[{cpp} Builder documentation].
 
 == Code Typhon
 

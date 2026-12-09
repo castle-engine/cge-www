@@ -421,22 +421,28 @@ cgeimg::block[combined_fpc_delphi.png|FPC\, Delphi\, Visual Studio Code]
 
 * We maintain a link:modern_pascal[modern Object Pascal introduction] book to learn the language and link:learn_pascal[link to many more learning resources].
 * We support https://www.freepascal.org/[FPC] and https://www.embarcadero.com/products/delphi/[Delphi] compilers, see link:supported_compilers[Supported compilers and IDEs].
-* You can also use the engine from {cpp} with link:cpp_builder[{cpp} Builder]. The complete engine API is available as {cpp} classes.
 * Pascal as a programming language is
 +
 --
 * elegant (type-safe, OOP, generics),
 * full-featured (big existing codebases can be used, e.g. Pascal and C, C++ libraries to connect your games with database, AI, networking),
-* native (compiled to native code that runs fast out-of-the-box).
-+
-[NOTE]
-====
+* native (compiled to native code that runs fast out-of-the-box),
+* we have a more complete, but still short!, link:why_pascal[explanation why we like Pascal] here.
+--
+
 ////
 Note: I fought hard to keep this note small, to avoid breaking the reading flow with this sidenote.
 As for writing C++ name reliably in AsciiDoctor (because AsciiDoctor has other meaning for ++): see
 https://discuss.asciidoctor.org/Whats-wrong-with-this-simple-example-td2343.html
 https://docs.asciidoctor.org/asciidoc/latest/attributes/attribute-entries/
+
+In the end, comment this out: TMI.
 ////
+
+////
++
+[NOTE]
+====
 To interact with a library
 //written in {cpp},
 using {cpp} classes (and other features that only {cpp} compilers understand)
@@ -446,11 +452,13 @@ you generally need to write a _"wrapper"_ library that exposes the equivalent AP
 This is exactly the same as trying to use {cpp} library e.g. from C#.
 //The only thing essentially standardized, at binary level, across all compilers of various languages, is how the _plain C API_ is used.
 ====
---
+////
+
 * The same programming language that is used to make the engine is used for your applications -- this results in simplicity (it's easy to contribute) and speed.
 * Fast execution. It's a language that compiles to fast native code, while staying elegant and type-safe.
 * Fast compilation.
-* Native debugging. It's just a native application using native debugger. Debugging is integral part of the https://www.lazarus-ide.org/[Lazarus IDE].
+* Native debugging. It's just a native application using native debugger. Debugging is an integral part of all the link:ide[IDEs we recommend].
+* You can also use the engine from {cpp} with link:cpp_builder[{cpp} Builder]. The complete engine API is available as {cpp} classes.
 
 == Build tool and continuous integration
 

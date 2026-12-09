@@ -398,6 +398,7 @@ $castle_sitemap = array(
           ),
           'doc/ide' => array('title' => 'IDEs',
             'sub' => array(
+              'doc/vscode' => array('title' => 'Visual Studio Code'),
               'doc/lazarus' => array('title' => 'Lazarus'),
               'doc/delphi' => array('title' => 'Delphi',
                 'sub' => array(
@@ -408,7 +409,6 @@ $castle_sitemap = array(
                 )
               ),
               'doc/cpp_builder' => array('title' => 'C++ Builder'),
-              'doc/vscode' => array('title' => 'Visual Studio Code'),
             ),
           ),
           'doc/miscellaneous' => array('title' => 'Miscellaneous',
@@ -2230,7 +2230,7 @@ function cge_features_summary($feature_heading_level = 3)
     array(
       'link' => 'features#_native_and_fast_code_using_modern_pascal',
       'title' => 'Clean and fast code',
-      'description' => 'Native clean object-oriented programming language with <a href="modern_pascal">modern Object Pascal</a>. Fast builds, fast execution out-of-the-box. The complete engine API is also available from C++ using <a href="cpp_builder">C++ Builder</a>.',
+      'description' => 'Native clean object-oriented programming language with <a href="modern_pascal">modern Object Pascal</a>. Fast builds, fast execution out-of-the-box.',
       'image' => 'combined_fpc_delphi.png',
       'image_titlealt' => 'FPC and Delphi',
     ),
