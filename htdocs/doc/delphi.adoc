@@ -9,7 +9,8 @@ We support link:https://www.embarcadero.com/products/Delphi[Delphi], a powerful 
 
 Any Delphi tier, including free link:https://www.embarcadero.com/products/delphi/starter/free-download/[Delphi Community Edition], is fine.
 
-TIP: Prefer {cpp}? The engine works with link:cpp_builder[{cpp} Builder] too, with the complete engine API available as {cpp} classes.
+// TMI:
+//TIP: Prefer {cpp}? The engine works with link:cpp_builder[{cpp} Builder] too, with the complete engine API available as {cpp} classes.
 
 // Mentioned lower:
 //NOTE: Though note that Delphi _Community Edition_ versions don't have a working `dcc` (command-line) compiler, so compiling using F9 in CGE editor will not work. But you can simply open the project in Delphi and use F9 from _Delphi_.
