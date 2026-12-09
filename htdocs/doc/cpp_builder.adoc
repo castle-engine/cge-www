@@ -144,6 +144,16 @@ This is in contrast to usage from Pascal, where it is enough to _Install_ the pa
 
 By accident, the above advice comes down to the same 2 platforms (Win32 and Win64) but for different reasons: for {Cpp} the supported target platforms dictate this, while for Pascal the IDE platforms dictate this.
 
+## We recommend to use the "RAD Studio" IDE
+
+We advise to use the _"RAD Studio"_ IDE if you want to work with {Cpp} projects and our engine.
+
+That is, _do not use_ the specialized _"Delphi"_ or _"{Cpp} Builder"_ shortcuts.
+
+The specialized IDEs may overwrite each other's settings (we saw Delphi overwriting `EnvOptions.proj` resulting in strange {cpp} errors like `fmx.h(25): 'System.hpp' file not found`). They also cannot open projects of the other language (so e.g. you cannot build our _Delphi_ packages in _{Cpp} Builder_).
+
+We found it's easiest to just use the _"RAD Studio"_ IDE.
+
 ## Versions supported
 
 The _{Cpp} Builder_ compatibility is available for _{Cpp} Builder_ versions 11.3 and up.
