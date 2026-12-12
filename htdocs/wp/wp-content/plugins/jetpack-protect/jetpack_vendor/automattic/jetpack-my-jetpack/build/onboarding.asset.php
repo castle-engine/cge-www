@@ -1,16 +1,19 @@
 <?php return array(
 	'dependencies' => array(
 		'jetpack-connection',
+		'jetpack-script-data',
+		'jetpack-shared-stores',
 		'react',
 		'react-jsx-runtime',
 		'wp-a11y',
 		'wp-api-fetch',
 		'wp-components',
+		'wp-compose',
 		'wp-data',
 		'wp-element',
 		'wp-i18n',
-		'wp-primitives',
-		'wp-theme'
+		'wp-jp-i18n-loader',
+		'wp-primitives'
 	),
-	'version' => '88f51c67d5165125f211'
+	'version' => 'af2a75a2a73e6d2f9bc5'
 );

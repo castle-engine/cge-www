@@ -5,6 +5,7 @@
 		'react-jsx-runtime',
 		'wp-a11y',
 		'wp-components',
+		'wp-compose',
 		'wp-data',
 		'wp-date',
 		'wp-element',
@@ -13,5 +14,5 @@
 		'wp-primitives',
 		'wp-url'
 	),
-	'version' => 'ff0ae07dc37c054e3707'
+	'version' => 'a0fc46e96137e8e91fa3'
 );
