@@ -78,8 +78,13 @@ define('CASTLE_WEB_VITALS_MATOMO_SITE_ID', 3);
    when the page is being hidden (so usually once per page load):
    - category: "CLS"
    - action: page path
-   - name: path of the element that moved in the largest shift,
-     and document.readyState when the shift was seen (loading / interactive / complete)
+   - name: 4 parts separated by " | ":
+     - path of the element that moved in the largest shift,
+     - document.readyState when the shift was seen (loading / interactive / complete),
+     - time of the shift since the page started loading, rough (0-1s, 1-3s, 3-10s, 10s+),
+     - whether the browser translated the page (translated:google, translated:edge,
+       translated:lang=xx, or "not translated"); translation changes the text,
+       so it moves things after load, which is not our bug
    - value: CLS * 1000 (so 100 = the "good" limit, 250 = the "poor" limit)
 
    The events go to a separate Matomo site, because Matomo counts an event
@@ -111,6 +116,24 @@ function echo_web_vitals_tracking()
       if (node.id) break;
     }
     return path.join('>') || 'body';
+  }
+
+  function timeBucket(ms) {
+    return ms < 1000 ? '0-1s' : ms < 3000 ? '1-3s' : ms < 10000 ? '3-10s' : '10s+';
+  }
+
+  // Whether the browser translated the page.
+  // Google Translate (also built into Chrome) adds class "translated-ltr" or
+  // "translated-rtl" to <html> and wraps text in <font style="vertical-align: inherit;">,
+  // Microsoft Edge adds attributes "_msttexthash" to elements.
+  // Other translators may at least change <html lang> (ours is "en" or "en-US").
+  function translation() {
+    var html = document.documentElement, lang = html.lang || '';
+    if (/(^|\s)translated-/.test(html.className) ||
+        document.querySelector('font[style*="vertical-align"]')) return 'translated:google';
+    if (document.querySelector('[_msttexthash]')) return 'translated:edge';
+    if (lang && lang.toLowerCase().indexOf('en') !== 0) return 'translated:lang=' + lang;
+    return 'not translated';
   }
 
   function onShifts(entries) {
@@ -156,7 +179,8 @@ function echo_web_vitals_tracking()
       tracker.alwaysUseSendBeacon();
     }
     tracker.trackEvent('CLS', location.pathname,
-      largest.target + ' | ' + largest.state, Math.round(cls * 1000));
+      largest.target + ' | ' + largest.state + ' | ' + timeBucket(largest.time) +
+      ' | ' + translation(), Math.round(cls * 1000));
   }
   addEventListener('visibilitychange', report, true);
   addEventListener('pagehide', report, true);
