@@ -130,7 +130,7 @@ define('CGE_LATEST_DOWNLOAD', 'https://github.com/castle-engine/castle-engine/ar
   Bump this each time you change castle-engine.css or castle-engine.js,
   to defeat any caching (like by CloudFlare).
 */
-define('CASTLE_ENGINE_ASSETS_VERSION', 60);
+define('CASTLE_ENGINE_ASSETS_VERSION', 61);
 // assign random number, to always refresh, useful at development of CSS
 //define('CASTLE_ENGINE_ASSETS_VERSION', rand(1000, 9999));
 
@@ -1373,7 +1373,7 @@ function castle_slideshow()
 /* Size at which our sidebar becomes a 2nd column, horizontally adjacent to main content.
    At smaller sizes (for mobile), our sidebar is below the main content.
    This is the breakpoint name from bootstrap
-   ( https://getbootstrap.com/docs/5.3/layout/columns/ )
+   ( https://getbootstrap.com/docs/5.3/layout/breakpoints/ )
    like sm, md, lg. */
 define('CASTLE_BREAKPOINT_SIDEBAR', 'md');
 
@@ -1490,10 +1490,36 @@ function echo_shared_body_begin($path, $enable_sidebar = true)
     $rendered .=  _castle_breadcrumbs($path) .
     '<div class="container-fluid">';
   } else {
+    /* Content column, then the sidebar (output in castle_footer),
+       using Bootstrap's CSS Grid ( https://getbootstrap.com/docs/5.3/layout/css-grid/ ,
+       see castle-bootstrap-cssgrid.scss).
+       On small screens both span the whole width: sidebar below the content.
+       On larger screens: sidebar on the left (columns 1-3),
+       content on the right (columns 4-12, set explicitly by g-start-xxx-4).
+       "order-xxx-first" on the sidebar makes the grid place it first
+       (CSS Grid places items in "order", not HTML order),
+       so it fills columns 1-3 in the same row as the content
+       (otherwise the sidebar, later in HTML, would start a new row
+       below the content).
+       "gap-0" and the content padding (castle-content-column in castle-engine.css)
+       make it look exactly like the previous flexbox columns:
+       sidebar box from the window edge, content text 12px from the box.
+
+       Browsers may paint the page before the end of HTML arrives
+       (slower networks, longer pages), so:
+       - Keep content first in HTML. Otherwise, with the sidebar first in HTML,
+         on small screens the sidebar would jump down as the content above it arrives
+         (layout shift, CLS up to ~1 on phones).
+         It would also not be good for SEO -- better let bots see the content first.
+       - Keep the content at an explicit grid position. With Bootstrap
+         flexbox columns and "order-xxx-last" (used until Dec 2026),
+         on larger screens the content was painted at the left edge,
+         and jumped right when the sidebar arrived
+         (CLS ~0.23 on desktop, measured by real-user reporting by
+         Google Website tools in Dec 2026). */
     $rendered .=
-    '<div class="container-fluid">
-      <div class="row">
-        <div class="col-' . CASTLE_BREAKPOINT_SIDEBAR . '-9 order-' . CASTLE_BREAKPOINT_SIDEBAR . '-last">
+    '<div class="grid gap-0">
+        <div class="castle-content-column g-col-12 g-col-' . CASTLE_BREAKPOINT_SIDEBAR . '-9 g-start-' . CASTLE_BREAKPOINT_SIDEBAR . '-4">
           ' . _castle_breadcrumbs($path);
   }
 
@@ -1533,11 +1559,10 @@ function castle_footer()
     echo '</div>';
   } else {
     echo '</div>
-          <div class="col-' . CASTLE_BREAKPOINT_SIDEBAR . '-3 p-4 bg-body-secondary border rounded-3 sidebar">' .
+          <div class="g-col-12 g-col-' . CASTLE_BREAKPOINT_SIDEBAR . '-3 order-' . CASTLE_BREAKPOINT_SIDEBAR . '-first p-4 bg-body-secondary border rounded-3 sidebar">' .
             $castle_sidebar .
           '</div>
-        </div>
-      </div>';
+        </div>';
   }
 
   common_footer();

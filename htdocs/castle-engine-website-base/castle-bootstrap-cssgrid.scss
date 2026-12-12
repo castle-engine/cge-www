@@ -1,0 +1,22 @@
+/*
+  Bootstrap's CSS Grid classes (.grid, .g-col-*, .g-start-*), see
+  https://getbootstrap.com/docs/5.3/layout/css-grid/ .
+
+  In Bootstrap 5 they are opt-in ("$enable-cssgrid: true", disabled in the
+  bootstrap.min.css from npm), in Bootstrap 6 they are enabled by default.
+  We compile only them, and use them together with the regular
+  bootstrap.min.css from node_modules.
+
+  Compile to castle-bootstrap-cssgrid.css using Makefile in this directory.
+  When upgrading to Bootstrap 6: remove this, the classes are in Bootstrap's CSS.
+*/
+
+$enable-grid-classes: false; // flexbox grid (.row, .col-*) is already in bootstrap.min.css
+$enable-cssgrid: true;
+
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/grid";

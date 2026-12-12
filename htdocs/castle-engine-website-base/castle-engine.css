@@ -397,6 +397,14 @@ div.sidebar_title {
   margin-bottom: 0.1em;
 }
 
+/* Content next to the sidebar (see echo_shared_body_begin in castle_engine_functions.php).
+   Bootstrap's CSS Grid items have no padding, so add horizontal padding
+   like Bootstrap flexbox columns have (half of the default 1.5rem gutter). */
+.castle-content-column {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
 table.nist_test_suite { border-collapse:collapse; border: thin solid #999; }
 table.nist_test_suite td { border: thin solid #999; }
 table.nist_test_suite th { border: thin solid #999; }

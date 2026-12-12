@@ -508,7 +508,12 @@ if ($castle_wordpress) {
   }
 
   echo_shared_head();
+
+  /* Bootstrap's CSS Grid classes, used by pages with a sidebar
+     (see echo_shared_body_begin). Not in echo_shared_head,
+     as the API docs (using echo_shared_head) don't need them. */
 ?>
+<link href="<?php echo page_requisite('castle-engine-website-base/castle-bootstrap-cssgrid.css?version=' . CASTLE_ENGINE_ASSETS_VERSION); ?>" rel="stylesheet">
 
 </head>
 
