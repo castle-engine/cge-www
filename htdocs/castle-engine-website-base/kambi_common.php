@@ -152,9 +152,12 @@ function kambi_url_absolute($url)
   return isset($parse_url_result['scheme']);
 }
 
+/* Does the URL end with a file extension, like .php or .html.
+   Only an extension with a letter counts, so a version number in a page name,
+   like 'doc/release_7.0-alpha.3', doesn't look like extension '3'. */
 function kambi_url_has_extension($url)
 {
-  return pathinfo($url, PATHINFO_EXTENSION) != '';
+  return preg_match('/[a-z]/i', pathinfo($url, PATHINFO_EXTENSION)) === 1;
 }
 
 /* Returns URL of desired resource.
