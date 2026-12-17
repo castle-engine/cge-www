@@ -622,7 +622,7 @@ $castle_sitemap = array(
 
   'talk' => array('hint' => 'Ask for help, report bugs, discuss features', 'title' => 'Community',
     'sub' => array(
-      'privacy_policy' => array('title' => 'Privacy Policy'),
+      'doc/privacy_policy' => array('title' => 'Privacy Policy'),
     ),
   ),
 

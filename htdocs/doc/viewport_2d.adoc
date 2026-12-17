@@ -40,7 +40,7 @@ This creates a viewport with 2D navigation, 2D orthographic camera, and adds a d
 
 Right-click on the `Items` in the hierarchy and add components you need:
 
-- cgeref:TCastleScene[] lets you load a 2D model, like a link:sprite_sheet[sprite sheet] or a link:gltf[glTF] model or a link:spine[Spine] animation. See link:model_formats[supported model formats] for all possibilities.
+- cgeref:TCastleScene[] lets you load a 2D model, like a link:sprite_sheets[sprite sheet] or a link:gltf[glTF] model or a link:spine[Spine] animation. See link:model_formats[supported model formats] for all possibilities.
 
 - To display a simple image, you can use cgeref:TCastleImageTransform[]. See link:using_images[Using images] for details.
 

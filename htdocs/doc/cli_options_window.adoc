@@ -4,7 +4,7 @@ include::common.adoc[]
 
 == Introduction
 
-GUI programs using link:index[Castle Game Engine] accept standard command-line options listed below.
+GUI programs using link:/[Castle Game Engine] accept standard command-line options listed below.
 
 NOTE: See also link:cli_options_common[common options understood by our programs].
 

@@ -142,7 +142,7 @@ https://castle-engine.io/wp/2018/04/22/engine-improvements-user-interface-horizo
  ** https://github.com/castle-engine/castle-engine/tree/master/examples/viewport_and_scenes/collisions[collisions] - demo of using our collision routines.
 * Android improvements:
  ** --target=android to build both 32-bit and 64-bit binaries.
- ** New https://castle-engine.io/android-Services[Android services]:
+ ** New https://castle-engine.io/android_services[Android services]:
   *** facebook,
   *** apps_flyer,
   *** freetype,

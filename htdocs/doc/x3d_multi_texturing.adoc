@@ -308,7 +308,7 @@ Many, many thanks to Cecile Muller for testing!
 
 X3D specification about multi-texturing has a couple of problems.
 Below is a list of spotted problems, and an explanation how we handle it in our
-engine (link:index[Castle Game Engine]
+engine (link:/[Castle Game Engine]
 and link:castle-model-viewer[Castle Model Viewer])
 and how we propose to fix X3D specification.
 You probably want to read this along with
