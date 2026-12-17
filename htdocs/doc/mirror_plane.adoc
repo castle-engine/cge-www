@@ -10,6 +10,8 @@ Note that to display a mirror on a curved object (like a sphere, or a teapot) it
 
 This feature was implemented thanks to https://www.patreon.com/castleengine[your support on Patreon]!
 
+NOTE: Using this feature right now requires dealing with link:x3d[X3D] nodes. We have a plan to expose more comfortable link:roadmap#materials[components to define materials] which will expose this feature in a simpler way.
+
 == Demo models
 
 Example models using this technique can be seen in our https://github.com/castle-engine/demo-models[demo models]. Get that repository, and open these models:

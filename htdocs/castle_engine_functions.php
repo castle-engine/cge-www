@@ -376,6 +376,9 @@ $castle_sitemap = array(
             'sub' => array(
               'doc/bump_mapping' => array('title' => 'Bump Mapping (Normal Maps)'),
               'doc/shadow_volumes' => array('title' => 'Shadow Volumes'),
+              'doc/shadow_maps' => array('title' => 'Shadow Maps'),
+              'doc/mirror_plane' => array('title' => 'Mirrors on flat objects'),
+              'doc/screen_effects' => array('title' => 'Screen (Post-Processing) Effects'),
               'doc/background' => array('title' => 'Background (skybox, sky and ground)'),
               'doc/fog' => array('title' => 'Fog'),
               'doc/blending' => array('title' => 'Blending'),
@@ -567,16 +570,6 @@ $castle_sitemap = array(
               'x3d_implementation_cubemaptexturing'     => array('title' => 'Cube map environmental texturing'),
               'x3d_implementation_layering'             => array('title' => 'Layering'                        ),
             )
-          ),
-          'doc/x3d_larger_extensions' => array('title' => 'Larger X3D Extensions',
-            'sub' => array(
-              'compositing_shaders' => array('title' => 'Shader Effects (Compositing Shaders)'),
-              'doc/mirror_plane' => array('title' => 'Mirrors on flat objects'),
-              'doc/screen_effects' => array('title' => 'Screen (Post-Processing) Effects'),
-              'doc/shadow_maps' => array('title' => 'Shadow Maps'),
-              'x3d_extensions_shadow_volumes' => array('title' => 'Shadow Volumes'),
-              'doc/vrml1_extensions' => array('title' => '(Old) VRML 1.0'),
-            ),
           ),
           'doc/x3d_extensions' => array('title' => 'Complete list of X3D Extensions'),
           'doc/castle_script' => array('title' => 'CastleScript language reference'),
