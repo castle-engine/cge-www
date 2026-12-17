@@ -67,7 +67,17 @@ function output_sitemap($sitemap)
   global $current_date;
 
   foreach ($sitemap as $entry_name => $entry_info) {
-    if (!isset($entry_info['url'])) {
+    /*
+      Skip
+      - entries with 'url' (usually external)
+      - entries that are a section (#hash) of another page
+        like x3d_implementation_nurbs#section_homogeneous_coordinates
+        (the main page x3d_implementation_nurbs.php is already in sitemap,
+        adding 2nd link to it with #xxx would be a useless duplicate entry).
+        Also page_url doesn't deal with such $entry_name now.
+    */
+    if (!isset($entry_info['url']) &&
+        strpos($entry_name, '#') === FALSE) {
       echo '<url>
   <loc>' . htmlspecialchars(page_url($entry_name)) . '</loc>
   <priority>' . get_page_priority($entry_name) . '</priority>
