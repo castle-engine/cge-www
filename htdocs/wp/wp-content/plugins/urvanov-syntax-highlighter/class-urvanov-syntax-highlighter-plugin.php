@@ -3,7 +3,7 @@
 Plugin Name: Urvanov Syntax Highlighter
 Plugin URI: https://github.com/urvanov-ru/crayon-syntax-highlighter
 Description: Supports multiple languages, themes, highlighting from a URL, local file or post text.
-Version: 2.9.2
+Version: 2.9.5
 Author: Fedor Urvanov, Aram Kocharyan
 Author URI: https://urvanov.ru
 Text Domain: urvanov-syntax-highlighter
@@ -34,8 +34,8 @@ if (URVANOV_SYNTAX_HIGHLIGHTER_THEME_EDITOR) {
 require_once('class-urvanov-syntax-highlighter-wp.php');
 
 Urvanov_Syntax_Highlighter_Global::set_info(array(
-	'Version' => '2.9.2',
-	'Date' => '12th September 2026',
+	'Version' => '2.9.5',
+	'Date' => '5th December 2026',
 	'AuthorName' => 'Fedor Urvanov & Aram Kocharyan',
 	'PluginURI' => 'https://github.com/urvanov-ru/crayon-syntax-highlighter',
 ));
@@ -511,13 +511,64 @@ class Urvanov_Syntax_Highlighter_Plugin {
     public static function replace_backquotes($wp_content) {
         // Convert `` backquote tags into <code></code>, if needed
         // XXX Some code may contain `` so must do it after all Crayons are captured
-        $result = array();
-        $prev_count = strlen($wp_content);
-        if (Urvanov_Syntax_Highlighter_Global_Settings::val(Urvanov_Syntax_Highlighter_Settings::BACKQUOTE)) {
-            $wp_content = preg_replace('#(?<!\\\\)`([^`]*)`#msi', '<code>$1</code>', $wp_content);
+        $result = array('changed' => FALSE, 'content' => $wp_content);
+
+        if (!is_string($wp_content) || $wp_content === '') {
+            return $result;
         }
-        $result['changed'] = $prev_count !== strlen($wp_content);
-        $result['content'] = $wp_content;
+
+        if (!Urvanov_Syntax_Highlighter_Global_Settings::val(Urvanov_Syntax_Highlighter_Settings::BACKQUOTE)) {
+            return $result;
+        }
+
+        $changed = 0;
+
+        // Even indexes are text nodes; odd indexes are HTML tags, comments, or CDATA sections.
+        $parts = function_exists('wp_html_split')
+            ? wp_html_split($wp_content)
+            : preg_split('#(<!--.*?-->|<!\[CDATA\[.*?\]\]>|<[^>]*>)#s', $wp_content, -1, PREG_SPLIT_DELIM_CAPTURE);
+
+        $raw_text_tag = NULL; // script / style / textarea / title
+
+        foreach ($parts as $index => $part) {
+            // Never modify markup, comments, or CDATA.
+            if ($index % 2 === 1) {
+                if (preg_match('#^<\s*(/?)\s*(script|style|textarea|title)\b[^>]*>?$#i', $part, $tag)) {
+                    $tag_name = strtolower($tag[2]);
+
+                    if ($tag[1] === '/') {
+                        if ($raw_text_tag === $tag_name) {
+                            $raw_text_tag = NULL;
+                        }
+                    } elseif (!preg_match('#/\s*>$#', $part)) {
+                        $raw_text_tag = $tag_name;
+                    }
+                }
+                continue;
+            }
+
+            // Do not convert backticks inside raw-text elements.
+            if ($raw_text_tag !== NULL || $part === '') {
+                continue;
+            }
+
+            $replaced = preg_replace_callback(
+                '#(?<!\\\\)`([^`]*)`#msi',
+                function ($matches) use (&$changed) {
+                    $changed++;
+                    return '<code>' . UrvanovSyntaxHighlighterUtil::htmlspecialchars($matches[1]) . '</code>';
+                },
+                $part
+            );
+
+            if ($replaced !== NULL) {
+                $parts[$index] = $replaced;
+            }
+        }
+
+        $result['changed'] = $changed > 0;
+        $result['content'] = implode('', $parts);
+
         return $result;
     }
 
