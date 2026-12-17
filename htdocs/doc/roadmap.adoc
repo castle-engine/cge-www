@@ -208,7 +208,7 @@ Activating link:shadow_maps[shadow maps] has some disadvantages now:
 +
 We should also account for X3D 4.0 shadows additions and report to the X3D working group our experience, ev. suggestions for X3D improvements.
 
-- The lights cast shadow maps only https://github.com/castle-engine/castle-engine/issues/284[within the same scene]. _(Work is under way to remove this limitation, https://github.com/castle-engine/castle-engine/commit/7031d20e73a38d66985e35f8e53cd298e252c519[this refactor] is the important step and it is already pushed to the master branch.)_
+- (FIXED in https://github.com/castle-engine/castle-engine/tree/shadow-maps-upgrade[shadow-maps-upgrade branch]) The lights cast shadow maps only https://github.com/castle-engine/castle-engine/issues/284[within the same scene]. _(Work is under way to remove this limitation, https://github.com/castle-engine/castle-engine/commit/7031d20e73a38d66985e35f8e53cd298e252c519[this refactor] is the important step and it is already pushed to the master branch.)_
 +
 See https://forum.castle-engine.io/t/not-all-objects-can-receive-shadow-map/2064/2[this forum thread] for example testcase.
 
@@ -216,7 +216,7 @@ This is in contrast to https://castle-engine.io/shadow_volumes[shadow volumes] t
 
 We want to upgrade our _shadow maps_ support to address above issues:
 
-- cgeref:TCastlePunctualLight[] should just have a property `ShadowsMethod` (enum `smVolumes, smMaps`) that will allow to easily switch between shadow volumes and shadow maps.
+- (DONE in https://github.com/castle-engine/castle-engine/tree/shadow-maps-upgrade[shadow-maps-upgrade branch]) cgeref:TCastlePunctualLight[] should just have a property `ShadowsTechnique` (enum `stVolumes, stMaps`) that will allow to easily switch between shadow volumes and shadow maps. ("shadows technique" reflects similar Ogre3d property.)
 +
 NOTE: Alternative, rejected, API idea was to turn `Shadows` into an enum with a possible "none" value, like `Shadows: (None, Volumes, Maps)`. Separate Boolean to choose whether shadows are enabled at all, separate from choosing shadows algorithm, seems more natural. It is, conceptually, a different decision _"do I want shadows"_ vs _"what shadows algorithm do I want"_. It also means we (at the engine) have to choose one default shadow algorithm, instead of leaving the decision on users --- which is actually better for users.
 
