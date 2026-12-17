@@ -107,6 +107,7 @@ Redirect "/manual_data_directory.php" "/data"
 Redirect "/manual_editor.php" "/editor"
 Redirect "/manual_gamma_correction.php" "/color_space"
 Redirect "/manual_install_run_first.php" "/install"
+Redirect "/manual_key_mouse.php" "/view_events"
 Redirect "/manual_lazarus_control.php" "/control_on_form"
 Redirect "/manual_lazarus_focus.php" "/control_on_form"
 Redirect "/manual_user_prefs.php" "/user_preferences_savegames"
@@ -116,6 +117,7 @@ Redirect "/manual_mobile.php" "/cross_platform"
 Redirect "/manual_network.php" "/url"
 Redirect "/manual_physics.php" "/physics"
 Redirect "/manual_quick_2d_game.php" "/view_events"
+Redirect "/manual_recording_movies.php" "/save_screen"
 Redirect "/manual_scene.php" "/viewport_and_scenes"
 Redirect "/manual_screenshots.php" "/save_screen"
 Redirect "/manual_sound.php" "/sound"
@@ -139,12 +141,12 @@ Redirect "/states" "/views"
 Redirect "/tutorial_2d_ui_custom_drawn.php" "/ui_custom_drawn"
 Redirect "/tutorial_2d_user_interface.php" "/manual_2d_user_interface.php"
 Redirect "/tutorial_castle_scene_transform.php" "/manual_scene.php"
-Redirect "/tutorial_classes_overview.php" "/apidoc-unstable/html/ClassHierarchy.html"
+Redirect "/tutorial_classes_overview.php" "/apidoc/html/ClassHierarchy.html"
 Redirect "/tutorial_game_level.php" "/manual_game_level.php"
 Redirect "/tutorial_high_level_3d_classes.php" "/manual_high_level_3d_classes.php"
 Redirect "/tutorial_install.php" "/install"
 Redirect "/tutorial_intro.php" "/manual"
-Redirect "/tutorial_key_mouse.php" "/manual_key_mouse.php"
+Redirect "/tutorial_key_mouse.php" "/view_events"
 Redirect "/tutorial_lazarus_focus.php" "/manual_lazarus_focus.php"
 Redirect "/tutorial_load_3d.php" "/manual_load_3d.php"
 Redirect "/tutorial_log.php" "/manual_log.php"
@@ -158,7 +160,7 @@ Redirect "/tutorial_optimization.php" "/optimization"
 Redirect "/tutorial_player.php" "/manual_player.php"
 Redirect "/tutorial_player_2d_controls.php" "/ui_custom_drawn"
 Redirect "/tutorial_quick_2d_game.php" "/manual_quick_2d_game.php"
-Redirect "/tutorial_recording_movies.php" "/manual_recording_movies.php"
+Redirect "/tutorial_recording_movies.php" "/save_screen"
 Redirect "/tutorial_resources.php" "/manual_resources.php"
 Redirect "/tutorial_resources_extending.php" "/manual_resources_extending.php"
 Redirect "/tutorial_resources_using_existing.php" "/manual_resources_using_existing.php"
@@ -323,6 +325,17 @@ Redirect "/engine.php/creating_data_intro.php" "/"
 # Used from https://bbs.warensemble.com/?page=001-forum.ssjs&sub=fn-pascal&thread=86
 # (it's accidental wrong link, still we support it, to help bots)
 Redirect "/modern_pascal_introduction" "/modern_pascal"
+
+# Misspelling used on forum.freecad.org
+Redirect "/view3dscene.phpl" "/castle-model-viewer"
+
+# Old invalid links from our API docs
+Redirect "/android-faq" "/android_faq"
+Redirect "/android-services" "/android_services"
+
+# Old invalid links from our own website
+Redirect "/sprite_sheet" "/sprite_sheets"
+Redirect "/index" "/"
 
 # PHP config -----------------------------------------------------------------
 
