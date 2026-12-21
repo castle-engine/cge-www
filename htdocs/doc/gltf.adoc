@@ -29,7 +29,7 @@ The rest of this page describes details about glTF support in _Castle Game Engin
 
 - glTF 2.0 sample models https://github.com/KhronosGroup/glTF-Sample-Models[from Khronos], https://sketchfab.com/features/gltf[Sketchfab] (open them easily with our link:castle-model-viewer[Castle Model Viewer]),
 
-- https://www.blender.org/[Blender] includes a full-featured glTF exporter. See https://docs.blender.org/manual/en/dev/addons/import_export/scene_gltf2.html[Blender manual about glTF exporter] and link:blender[our manual about exporting to Blender].
+- https://www.blender.org/[Blender] includes a full-featured glTF exporter. See https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html[Blender manual about glTF exporter] and link:blender[our manual about exporting to Blender].
 
 - https://github.com/KhronosGroup/glTF-Generator-Registry/blob/master/dist/REGISTRY.md[Many authoring tools and converters to glTF are listed here].
 
