@@ -31,6 +31,6 @@ Note that Phong shading is activated automatically (for a particular shape) when
 * Use animation blending when appropriate. To do this, set `TCastleScene.DefaultAnimationTransition` to non-zero on your scene, or use `PlayAnimation` with `TPlayAnimationParameters.TransitionDuration` set as non-zero.
 * Use link:color_space[linear color space]. It is automatically used with  `PhysicalMaterial`, so it is automatically used with glTF models using PBR. You can set `ColorSpace := csLinear` to just use it always (also with Phong lighting or unlit materials).
 +
-This makes calculations more correct with respect to reality. This should be turned "on" from the begging of working on your graphic assets -- as it necessarily affects to colors of everything.
+This makes calculations more correct with respect to reality. This should be turned "on" from the beginning of working on your graphic assets -- as it necessarily affects the colors of everything.
 
 * Try and use one of the cgeref:ToneMapping[tone mapping] options if you feel they improve your colors.
