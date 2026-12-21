@@ -8,7 +8,11 @@
  * @package jetpack_protect
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 return array(
-	'version' => '0.7.5',
+	'version' => '0.8.0',
 	'build_url' => plugin_dir_url( __FILE__ ),
 );

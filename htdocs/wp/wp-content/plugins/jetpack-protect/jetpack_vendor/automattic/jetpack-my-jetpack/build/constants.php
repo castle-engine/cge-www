@@ -8,7 +8,11 @@
  * @package jetpack_my_jetpack
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 return array(
-	'version' => '6.23.3',
+	'version' => '6.23.6',
 	'build_url' => plugin_dir_url( __FILE__ ),
 );
