@@ -136,7 +136,7 @@ define('CASTLE_ENGINE_ASSETS_VERSION', 61);
 
 define('TWITTER_HANDLE', 'castleengine'); // https://twitter.com/castleengine/
 
-define('BOOK_MEETING', 'https://calendar.proton.me/bookings#IFp0_KuiKOQDieI7o4imzSQaYVPbmjaG2eL3ihaGop0=');
+define('BOOK_MEETING', 'https://cal.meetergo.com/castle-engine/ask-me-anything?lang=en');
 
 // unused: define('CGE_LATEST_UNSTABLE_DOWNLOAD', 'https://github.com/castle-engine/castle-engine/releases/tag/snapshot');
 
