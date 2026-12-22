@@ -301,6 +301,9 @@ Redirect "/latest.zip" "https://github.com/castle-engine/castle-engine/archive/s
 Redirect "/manual_compiling_from_source.php" "/compiling_from_source"
 Redirect "/coderage2026" "https://docs.google.com/presentation/d/e/2PACX-1vSAeNUAVzAvVvb1V6QINoKMILUyJl_wVtEMgvtQMIiUWu_wp0EpQA-GT179JIkd3vJNixca5DzBaHwS/pub?start=false&loop=false&delayms=30000"
 
+# Redirect to our "Book a meeting" scheduling page
+Redirect "/meet" "https://cal.meetergo.com/castle-engine/ask-me-anything?lang=en"
+
 # The /news_feed.php link is used at least by http://planetdev.freegamedev.net/ .
 #
 # Though we could notify them to change link to Wordpress, see

@@ -136,8 +136,6 @@ define('CASTLE_ENGINE_ASSETS_VERSION', 61);
 
 define('TWITTER_HANDLE', 'castleengine'); // https://twitter.com/castleengine/
 
-define('BOOK_MEETING', 'https://cal.meetergo.com/castle-engine/ask-me-anything?lang=en');
-
 // unused: define('CGE_LATEST_UNSTABLE_DOWNLOAD', 'https://github.com/castle-engine/castle-engine/releases/tag/snapshot');
 
 /* URL to top-level of API docs. */
@@ -1266,7 +1264,7 @@ function _castle_patreon_box()
       <a href="' .
       // Note: This must be absolute URL, not relative.
       // Reason: See _castle_patreon_box comments above.
-      BOOK_MEETING .
+      CURRENT_URL . 'meet'
       '" class="btn btn-secondary" style="margin-left: 0.5em;">Book a Meeting</a>
     </form>';
   return $result;
