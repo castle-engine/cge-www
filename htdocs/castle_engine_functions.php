@@ -1264,7 +1264,7 @@ function _castle_patreon_box()
       <a href="' .
       // Note: This must be absolute URL, not relative.
       // Reason: See _castle_patreon_box comments above.
-      CURRENT_URL . 'meet'
+      CURRENT_URL . 'meet' .
       '" class="btn btn-secondary" style="margin-left: 0.5em;">Book a Meeting</a>
     </form>';
   return $result;
