@@ -12,6 +12,7 @@ This pages collects _some_ materials from them.
 * _December 10, 2026_: I will make a presentation at https://learndelphi.org/coderage2026/[CodeRage 2026] titled _"Doing cool things with Castle Game Engine without AI"_.
 +
 --
+* https://www.youtube.com/watch?v=Do-owAP4pzo[Recording from my presentation is at the beginning of this video - "CodeRage 2026 - Day 4"]
 * https://castle-engine.io/coderage2026[Slides]
 * https://share.note.sx/9w8gu3z6[Code Snippets]
 --
