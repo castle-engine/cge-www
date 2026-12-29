@@ -341,6 +341,12 @@ Redirect "/android-services" "/android_services"
 Redirect "/sprite_sheet" "/sprite_sheets"
 Redirect "/index" "/"
 
+# redirect invalid.php URLs to our 404 page
+# (otherwise php-fpm displays enigmatic "File not found")
+<If "%{REQUEST_FILENAME} =~ /\.php$/ && ! -f %{REQUEST_FILENAME}">
+  SetHandler none
+</If>
+
 # browser caching of static files ---------------------------------------------
 
 # Without this, static files are sent only with ETag / Last-Modified,
