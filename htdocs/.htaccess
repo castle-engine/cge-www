@@ -341,11 +341,6 @@ Redirect "/android-services" "/android_services"
 Redirect "/sprite_sheet" "/sprite_sheets"
 Redirect "/index" "/"
 
-# PHP config -----------------------------------------------------------------
-
-php_value upload_max_filesize 64M
-php_value post_max_size 64M
-
 # browser caching of static files ---------------------------------------------
 
 # Without this, static files are sent only with ETag / Last-Modified,
